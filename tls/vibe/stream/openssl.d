@@ -59,6 +59,14 @@ static if (OPENSSL_VERSION_AT_LEAST(1, 1, 0)) {
 	extern(C) const(SSL_METHOD)* TLS_server_method();
 	alias SSLv23_server_method = TLS_server_method;
 
+	// OpenSSL 4.0 only has the version-flexible methods. The constructor pins
+	// DTLS 1.0 using SSL_CTX_set_min/max_proto_version.
+	private extern(C) const(SSL_METHOD)* DTLS_client_method();
+	private alias DTLSv1_client_method = DTLS_client_method;
+
+	private extern(C) const(SSL_METHOD)* DTLS_server_method();
+	private alias DTLSv1_server_method = DTLS_server_method;
+
 	// #define SSL_get_ex_new_index(l, p, newf, dupf, freef) \
 	//    CRYPTO_get_ex_new_index(CRYPTO_EX_INDEX_SSL, l, p, newf, dupf, freef)
 

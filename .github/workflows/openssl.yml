@@ -28,9 +28,11 @@ jobs:
             link: https://www.openssl.org/source/openssl-3.0.3.tar.gz
           - version: 3.0.17
             link: https://www.openssl.org/source/openssl-3.0.17.tar.gz
+          - version: 4.0.3
+            link: https://www.openssl.org/source/openssl-4.0.3.tar.gz
 
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     # Build the OpenSSL version if not already cached
     steps:
@@ -77,6 +79,8 @@ jobs:
           - version: 1.1.1w
             lib-dir: lib
           - version: 3.0.17
+            lib-dir: lib64
+          - version: 4.0.3
             lib-dir: lib64
 
     runs-on: ${{ matrix.os }}
