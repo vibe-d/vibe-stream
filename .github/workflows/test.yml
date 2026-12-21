@@ -24,7 +24,8 @@ jobs:
                   - { os: windows-latest, dc: dmd-2.100.2, arch: x86_64 }
                   - { os: windows-latest, dc: dmd-2.100.2, arch: x86_mscoff }
                   - { os: windows-latest, dc: ldc-1.30.0, arch: x86_64 }
-                  - { os: macOS-14, dc: ldc-latest, arch: aarch64 }
+                  - { os: macOS-15, dc: ldc-latest, arch: aarch64 }
+                  - { os: macOS-15-intel, dc: dmd-latest, arch: x86_64 }
 
         runs-on: ${{matrix.os}}
         steps:
