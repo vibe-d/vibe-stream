@@ -15,18 +15,13 @@ grep -nrI --include='*.d' '\s$' . && (echo "Trailing whitespace found"; exit 1)
 dub build -b release $DUB_FLAGS
 
 # test for successful 32-bit build
-if [ "$DC" == "dmd" ]; then
+if [[ "$DC" == "dmd" && "$OS" == "windows-latest" ]]; then
 	dub build --arch=x86 $DUB_FLAGS
 fi
 
 dub test $DUB_FLAGS
 
-if [ "$OS" == "macOS-13" ]; then
-    dub test :tls -c openssl-1.1 $DUB_FLAGS
-    DUB_FLAGS="$DUB_FLAGS --override-config vibe-stream:tls/openssl-1.1"
-else
-    dub test :tls $DUB_FLAGS
-fi
+dub test :tls $DUB_FLAGS
 
 if [ ${RUN_TEST=1} -eq 1 ]; then
     # The SOCKS5 test needs a real SOCKS5 server. It is installed by the CI
